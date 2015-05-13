@@ -1,7 +1,7 @@
 ##მიკროსერვისები
 
 | Microservice |   Public API     | Internal API        | Uses API            |
-| ------------ | ---------------- | ------------------- | ------------------:- |
+| ------------ | ---------------- | ------------------- | ------------------- |
 | signin       | xo-signin        |                     | xo-users, email     |
 | login        | xo-login         | xo-auth, xo-users   | tbl-users           |
 | rooms        | xo-rooms         |                     | xo-auth, tbl-rooms  |
