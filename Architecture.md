@@ -1,6 +1,6 @@
 ##მიკროსერვისები
 
-[[Tecnology]]
+[[Technology]]
 
 | Microservice |   Public API     | Internal API        | Uses API            |
 | ------------ | ---------------- | ------------------- | ------------------- |
