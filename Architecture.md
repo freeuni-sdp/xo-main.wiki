@@ -15,6 +15,6 @@
 
 | App          |   UI             | Uses API            |
 | ------------ | ---------------- | ------------------- |
-| **web-ui**       | Browser          | xo-signin, xo-login, xo-rooms, xo-game, xo-chat, xo-archiev-r, xo-history-r  |
+| **webui**       | Browser          | xo-signin, xo-login, xo-rooms, xo-game, xo-chat, xo-archiev-r, xo-history-r  |
 | **bot**          | Console          | xo-login, xo-rooms, xo-game (xo-chat, xo-archiev-r, xo-history-r)  |
 
