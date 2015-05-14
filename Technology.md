@@ -24,6 +24,9 @@ https://apiary.io/how-it-works
 
 ##Microservice Architecture
 
-
+[[Microservice, APIs exposed, APIs used|microservice-one.png]]
+[[Microservices using each other APIs build an application|microservice-many.png]]
+[[Inside life of a microservice|microservice-inside.png]]
+[[Use this scratchpad to draw ho microservices talk to each other in particular use case|microservice-scratchpad.png]]
 
 
