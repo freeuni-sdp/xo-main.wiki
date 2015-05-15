@@ -19,7 +19,7 @@
 
 5. აირჩიეთ ერთ-ერთი პაკეტი, მაგალითად reponse-ი. მარჯვნივ გამოჩენილი ტაბების საშუალებიტ შეგიძლიათ პაკეტის დეტალები ნახოთ. მაგალითად პაკეტის Content-ი ან მისი Header-ი.
 
-![Demo response content](demo-response-content.png)
+![Demo response content](demo-resonse-content.png)
 
 6. თქვენ თვითონაც შეგიძლიათ მარტივი რექვესტის დაგენერირება. ამისათვის გადაერთეთ cloud storage-ზე.
 ![Demo switch to cloud](demo-switch-to-cloud.png)
