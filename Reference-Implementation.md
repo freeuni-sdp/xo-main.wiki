@@ -91,8 +91,8 @@ http://freeuni-sdp-todo.herokuapp.com/webapi/todos/{YOUR COPIED ID HERE}
 		</dependency>
 ```
 ### რა უნდა შეცვალოთ გადაკოპირებულ პროექტში?
-1. ცხადია პროექტის დასახელება, ფაილების სახელები და ა.შ.
-2. pom.xml
++ ცხადია პროექტის დასახელება, ფაილების, ფოლდერების სახელები და ა.შ.
++ pom.xml
 ```xml
 	<groupId>ge.edu.freeuni.sdp.xo</groupId>
 	<artifactId>[YOUR MICROSERVICE ID]</artifactId>
@@ -100,7 +100,7 @@ http://freeuni-sdp-todo.herokuapp.com/webapi/todos/{YOUR COPIED ID HERE}
 	<version>1.0</version>
 	<name>[YOUR MICROSERVICE NAME]</name>
 ```
-3. src/main/webapp/WEB-INF/web.xml
++ src/main/webapp/WEB-INF/web.xml
 ```xml
 	<servlet>
 		<servlet-name>todo-core microservice</servlet-name>
@@ -116,7 +116,7 @@ http://freeuni-sdp-todo.herokuapp.com/webapi/todos/{YOUR COPIED ID HERE}
 		<url-pattern>/webapi/*</url-pattern>
 	</servlet-mapping>
 ```
-4. **ძალზე მნიშვნელოვანია** პირველ ეტაპზე თუ გადააკოპირებთ წაშალეთ ფაილები:
++ **ძალზე მნიშვნელოვანია** პირველ ეტაპზე თუ გადააკოპირებთ წაშალეთ ფაილები:
 <pre>
 .travis.yml
 Procfile
