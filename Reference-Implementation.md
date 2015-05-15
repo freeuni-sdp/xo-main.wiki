@@ -1,13 +1,13 @@
 მაგალითი ფარავს შემდეგ ასპექტებს:
 
-[Demo - საბოლოო პროდუქტი]
-[API - დოკუმენტაცია]
-[Maven - პროექტის სტრუქტურა]
-[Test - ტესტირება]
-[Service - თვით მიკროსერვისი]
-[DO - მონაცემთა ობიექტები]
-[Entity / Repository - ბაზასთან მუშაობა]
-[CI & Deployment]
++[Demo - საბოლოო პროდუქტი]
++[API - დოკუმენტაცია]
++[Maven - პროექტის სტრუქტურა]
++[Test - ტესტირება]
++[Service - თვით მიკროსერვისი]
++[DO - მონაცემთა ობიექტები]
++[Entity / Repository - ბაზასთან მუშაობა]
++[CI & Deployment]
 
 ## Demo
 
@@ -19,7 +19,7 @@
 
 5. აირჩიეთ ერთ-ერთი პაკეტი, მაგალითად reponse-ი. მარჯვნივ გამოჩენილი ტაბების საშუალებიტ შეგიძლიათ პაკეტის დეტალები ნახოთ. მაგალითად პაკეტის Content-ი ან მისი Header-ი.
 
-![Demo response content](demo-response.png)
+![Demo response content](demo-response-content.png)
 
 6. თქვენ თვითონაც შეგიძლიათ მარტივი რექვესტის დაგენერირება. ამისათვის გადაერთეთ cloud storage-ზე.
 ![Demo switch to cloud](demo-switch-to-cloud.png)
@@ -34,7 +34,7 @@ http://freeuni-sdp-todo.herokuapp.com/webapi/todos/{YOUR COPIED ID HERE}
 
 შედეგად მიიღებთ response-ს JSON ფორმატში.
 
-
+![Demo custom request](demo-custom-request.png)
 
 ## CI & Deployment
 
