@@ -2,8 +2,6 @@
 
 ## xo მიკროსერვისები
 
-[[Technology]]
-
 | Microservice |   Public API     | Internal API        | Uses API            |
 | ------------ | ---------------- | ------------------- | ------------------- |
 | **signin**       | xo-signin        |                     | xo-users, email     |
