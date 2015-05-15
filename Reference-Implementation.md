@@ -92,7 +92,7 @@ http://freeuni-sdp-todo.herokuapp.com/webapi/todos/{YOUR COPIED ID HERE}
 ```
 ### რა უნდა შეცვალოთ გადაკოპირებულ პროექტში?
 + ცხადია პროექტის დასახელება, ფაილების, ფოლდერების სახელები და ა.შ.
-+ pom.xml
++ `pom.xml`
 ```xml
 	<groupId>ge.edu.freeuni.sdp.xo</groupId>
 	<artifactId>[YOUR MICROSERVICE ID]</artifactId>
@@ -100,7 +100,7 @@ http://freeuni-sdp-todo.herokuapp.com/webapi/todos/{YOUR COPIED ID HERE}
 	<version>1.0</version>
 	<name>[YOUR MICROSERVICE NAME]</name>
 ```
-+ src/main/webapp/WEB-INF/web.xml
++ `src/main/webapp/WEB-INF/web.xml`
 ```xml
 	<servlet>
 		<servlet-name>todo-core microservice</servlet-name>
@@ -123,5 +123,243 @@ Procfile
 </pre>
 ეს ფაილები საჭიროა მხოლოდ CI-სა და Deployment-ისათვის და აზრი აქვს მას შემდეგ რაც პროექტი გამართულია.
 
+## Test
 
-## CI & Deployment
+ტესტირებისათვის გამოიყენება Jersey Test Framework
+
+```xml
+<dependency>
+	<groupId>org.glassfish.jersey.test-framework.providers</groupId>
+	<artifactId>jersey-test-framework-provider-inmemory</artifactId>
+</dependency>
+```
+
+იდეა მარტივია მეხსიერებაში ეშვება ვებ სერვერის მოკი. რექვესტები და რესპონსები რეალურად ქსელის საშუალებით არ
+ტრანსპორტირდება, მაგრამ დანარჩენი ხდება ზუსტად ისე თითქოს აპლიკაცია რეალურ ვებ სერვისთან მუშაობდეს.
+
+```java
+@Test
+public void get_list_expect_200_1_item() throws StorageException {
+
+	FakeRepository.instance().clear();
+	TaskDo task = createRandomTaskDo();
+	TaskEntity entity = TaskEntity.fromDo(task);
+	FakeRepository.instance().insertOrUpdate(entity);
+
+	TaskDo[] result =
+			target("todos")
+			.request()
+			.get(TaskDo[].class);
+
+	assertEquals(1, result.length);
+	assertEquals(task, result[0]);
+}
+```
+ამ ტესტში Fake რეპოზიტორიში (რეალური რეპოზიტორი მუშაობს Azure-ის მიკროსერვისთან) ხდება ერთი ჩანაწერის დამატება.
+შემდეგ ხდება `GET` მეთოდის გამძახება `todos`-ზე. ეს მეთოდი აბრუბეს ყველა ტასკს. ჩვენი მოლოდინია რომ ამ შემთხვევაში მხოლოდ ერთი ტასკი დაბრუნდება.
+
+ტესტირებისათვის უნდა დაამოკოთ ყველა პარტნიორი მიკროსერვისების Proxy-ები.
+
+შემდეგ შექმნათ თქვენი სერვისის სატესტო ვარიანტი:
+```java
+public class FakeTaskService extends TaskService {
+	@Override
+	public Repository getRepository() throws StorageException {
+		return FakeRepository.instance();
+	}
+}
+```
+რომელიც თქვენი სერვისის სუბტიპია ოღონდ ნამდვილი პარტნიორების ნაცვლად მუშაობს მოკებთან.
+ამის შემდეგ ქმნით სატესტო კლასს რომლის სუპერტიპია `JerseyTest`.
+
+აკონფიგურირებთ მას ტქვენს სატესტო სერვერთან სამუშაოდ:
+```java
+@Override
+protected Application configure() {
+	return new ResourceConfig(FakeTaskService.class);
+}
+```
+და ტესტებში აწარმოებთ რექვესტებს ისევე როგორც რეალურ კოდში `target` ინსტანსის საშუალებით, რომელიც თქვენი კლიენტია:
+```java
+Response actual =
+				target("todos/" + id)
+					.request()
+					.get();
+```
+შემდეგ აანალიზებთ მიღებულ `Response`-ს
+```java
+assertEquals(
+		Response.Status.CREATED.getStatusCode(),
+		actual.getStatus());
+```
+
+## Service
+
+სერვისი უნდა იდოს პაკეტში რომელიც დარეგისტრირებულ იქნა `web.xml`-ში იხ. ზემოთ.
+სერვისი არის ფაქტიურად ჩვეულებრივი კლასი, ჩვეულებრივი მეთოდებით.
+
+
+```java
+@Path("todos")
+@Consumes( { MediaType.APPLICATION_JSON})
+@Produces( { MediaType.APPLICATION_JSON})
+public class TaskService {
+
+	@GET
+	public List<TaskDo> read() throws StorageException {
+		final ArrayList<TaskDo> result = new ArrayList<TaskDo>();
+		for (TaskEntity entity : getRepository().getAll()) {
+			result.add(entity.toDo());
+		}
+		return result;
+	}
+```
+
+იმის მითითება თუ როგორ იქცევა კლასი როგორც ვებ სერვისი ხდება ანოტაციების საშუალებით.
+მაგალითად კლასის ანოტაცია `@Path("todos")` მიუთითებს იმას თუ რა არის სერვისის URI.
+
+მეთოდის ანოტაცია `@GET` მიუთითებს იმას რომ `read()` მეთოდის გამოძახება ხდება როდესაც `http://servername/webapi/todo`-ზე მოხდა `HHTP GET` ის გამოძახება.
+
+ანოტაციის საშუალებით აგრეთვე მეთოდის პარამეტრის მნიშვნელობის მინიჭებაც არის შესაძლებელი URL დან.
+
+```java
+@PUT
+@Path("{id}")
+public TaskDo update(@PathParam("id") String id, TaskDo task) throws StorageException {
+```
+
+მეტი ინფორმაციისათვის იხილე: [JAX-RS Application](https://jersey.java.net/documentation/latest/jaxrs-resources.html)
+
+## DO
+
+მარტივი ტიპების როგორიცა `int`, `String` გარდა ვებ სერვისების საშუალებით საჭირო ხდება რთული მონაცემების სტრუქტურების გადაცემა.
+ამ შემთხვევაში მათი მოდელირება ხდება კლასების საშუალებით. ტრანსპორტირებისას ისინი გარდაიქმნება JSON ფორმატში.
+იმისათვის რომ JSON ფორმატში და პირიქით JSON-იდან Java კლასში გარდაქმნა ფუნქციონირებდეს გარკვეული წესები უნდა იქნას
+დაცული - კლასი უნდა იყოს სერიალიზაბადი (Serializable).
+
+```java
+@XmlRootElement
+public class TaskDo {
+
+	@XmlElement
+	private String text;
+
+	@XmlElement
+	private String id;
+
+	public String getText() {
+		return text;
+	}
+
+	public void setText(String text) {
+		this.text = text;
+	}
+
+	public String getId() {
+		return id;
+	}
+
+	public void setId(String id) {
+		this.id = id;
+	}
+```
+
+ეს კლასი აწარმოებს შემდეგ JSON-ს
+
+```json
+{
+    "text": "Hello, world!",
+    "id": "2c895acb-2d29-4ffc-863a-f599f5b1f39c"
+  }
+```
+
+DO-ს შექმნა დაიყვანება სტანდარტული ბინის სეტერებისა და გეტერების დაწერაზე და მათ ანოტაციაზე.
+
+**გაითვალისწინეთ** რომ ვებ მეთოდის ყოველ გამოძახებაზე სხვადასხვა ინსტანსს მიირებთ, ამიტომ DO-ების
+შედარება თუ ხდება საჭირო უნდა მოახდინოთ `equals()` `hashCode()`-ის იმპლემენტაცია.
+
+`List<DO>` მონაცემთა ტიპი ავტომატურად სერიალიზირდება `JSON Array`-ში:
+```json
+[
+  {
+    "text": "Hello, world!",
+    "id": "2c895acb-2d29-4ffc-863a-f599f5b1f39c"
+  },
+  {
+    "text": "Task 1",
+    "id": "741340b7-1d03-45ac-a828-0d1430747b34"
+  }
+]
+```
+
+დამატებითი ინფორმაციისათვის იხ.: http://blog.bdoughan.com/2013/06/moxy-is-new-default-json-binding.html
+
+## Entity
+
+Entity არის DO-ს მაგვარი მონაცემთა კლასი, ის გამოიყენება მონაცემთა ბაზაში. ამ კონკრეტულ შემთხვევაში
+Azure Table Storage-ში ჩანაწერის შესანახად. Entity-ს სუპერკლასია `TableServiceEntity`.
+კლასს შეიძლება ქონდეს ნებისმიერი რაოდენობა სეტერებისა და გეტერების. საბოლოო ჯამში Entity-სგან
+მზადდება JSON-ი რომელიც ბაზაში ინახება და წაკითხვისას კიდე ბაზიდან იკითხება JSON და სასურველი
+კლასის ინსტანსი ივსება მონაცემებით (დესერიალიზაცია).
+
+```java
+public class CustomerEntity extends TableServiceEntity {
+    public CustomerEntity(String lastName, String firstName) {
+        this.partitionKey = lastName;
+        this.rowKey = firstName;
+    }
+
+    public CustomerEntity() { }
+
+    String email;
+    String phoneNumber;
+
+    public String getEmail() {
+        return this.email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPhoneNumber() {
+        return this.phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+}
+```
+
+მნიშვნელოვანი ვიცოდეთ რომ ნებისმიერ Entity-ს უნდა ქონდეს ორი განსაკუთრებული ველი,
+რომელთა კომბინაცია უნიკალური უნდა იყოს. ეს ველები საძიებლად გამოიყენება.
+
+მეტი ინფორმაციისათვის იხ.: http://azure.microsoft.com/en-us/documentation/articles/storage-java-how-to-use-table-storage/
+
+მონაცემებთან მუშაობის მაგალითი იხ.: `package ge.edu.freeuni.sdp.todo.data`
+
+
+## Deploy
+
+ამ სურათზე მოყვანილია ჩვენს დეპლოიმენტის ყველ მონაწილე.
+
+![Deployment big picture](deployment-big-picture.png)
+
+`todo-core` ისეა კონფიგურირებული რომ ნებისმიერი ცვლილება ApiAry-ზე ავტომატურად კომიტდება
+GitHub-ზე. Github-ზე კოდის ჩეკინის მერე გადის Build-ს და ტესტებს Travis-CI-ზე.
+შემდეგ ავტომატური დეპლოიმენტი ხდება Heroku-ზე. Heroku-არის კლაუდის პროვაიდერი.
+ჩვენი მიკროსერვისები იდება და იმუშავებს ჰეროკუში. მონაცემთა ბაზები შეინახება Windows Azure-ზე.
+
+დეპლოიმენტის დასაკონფიგურირებლად საჭიროა ორი ფაილი:
+<pre>
+.travis.yml
+Procfile
+</pre>
+წესით საკმარისი უნდა იყოს Heroku-ში დარეგისტრირება და ამ ორი ფაილის კონფიგურაციის
+თქვენს მიკროსერვისზე მორგება და ყველაფერმა უნდა იმუშაოს.
+
+დამატებითი ინფორმაციისათვის იხ.:
+
+[Travis-CI Heroku Deployment](http://docs.travis-ci.com/user/deployment/heroku/)
+[Heroku Deploy a Java Web Application That Launches with Jetty Runner](https://devcenter.heroku.com/articles/deploy-a-java-web-application-that-launches-with-jetty-runner)
