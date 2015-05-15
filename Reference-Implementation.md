@@ -66,7 +66,7 @@ http://freeuni-sdp-todo.herokuapp.com/webapi/todos/{YOUR COPIED ID HERE}
 
 სასურველია დაახლოებით იცნობდეთ გამოყენებულ კომპონენტებს:
 * [Jersey](https://jersey.java.net/) ვებ სერვისების შესაქმნელი ფრეიმვორკი
-
+```xml
 			<dependency>
 				<groupId>org.glassfish.jersey</groupId>
 				<artifactId>jersey-bom</artifactId>
@@ -74,30 +74,34 @@ http://freeuni-sdp-todo.herokuapp.com/webapi/todos/{YOUR COPIED ID HERE}
 				<type>pom</type>
 				<scope>import</scope>
 			</dependency>
-
+```
 * [Jetty](http://eclipse.org/jetty/) ძალზე მსუბუქი ვებ სერვერი - მტავარი უპირატესობა ტესტირებადობა
+```xml
 			<groupId>org.mortbay.jetty</groupId>
 			<artifactId>jetty-runner</artifactId>
 		        <version>7.5.4.v20111024</version>
 			<destFileName>jetty-runner.jar</destFileName>
-
+```
 * [Azure table storage](https://msdn.microsoft.com/en-us/library/azure/dd179423.aspx) მონაცემების შეანხვა ხდება Azure მიკროსერვისის საშუალებით.
+```xml
 		<dependency>
 			<groupId>com.microsoft.windowsazure.storage</groupId>
 			<artifactId>microsoft-windowsazure-storage-sdk</artifactId>
 			<version>1.1.0</version>
 		</dependency>
-
+```
 ### რა უნდა შეცვალოთ გადაკოპირებულ პროექტში?
 1. ცხადია პროექტის დასახელება, ფაილების სახელები და ა.შ.
 2. pom.xml
+```xml
 	<groupId>ge.edu.freeuni.sdp.xo</groupId>
 	<artifactId>[YOUR MICROSERVICE ID]</artifactId>
 	<packaging>war</packaging>
 	<version>1.0</version>
 	<name>[YOUR MICROSERVICE NAME]</name>
+```
 3. src/main/webapp/WEB-INF/web.xml
-
+```xml
 	<servlet>
 		<servlet-name>todo-core microservice</servlet-name>
 		<servlet-class>org.glassfish.jersey.servlet.ServletContainer</servlet-class>
@@ -111,7 +115,7 @@ http://freeuni-sdp-todo.herokuapp.com/webapi/todos/{YOUR COPIED ID HERE}
 		<servlet-name>[SOME CLEVER NAME]</servlet-name>
 		<url-pattern>/webapi/*</url-pattern>
 	</servlet-mapping>
-
+```
 4. **ძალზე მნიშვნელოვანია** პირველ ეტაპზე თუ გადააკოპირებთ წაშალეთ ფაილები:
 <pre>
 .travis.yml
