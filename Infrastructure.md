@@ -1,0 +1,41 @@
+## Repository
+
+| Microservice  App |   URL     |
+| ------------ | ---------------- |
+| **signin**       | |
+| **login**        | |
+| **rooms**        | |
+| **game**         | |
+| **chat**         | |
+| **achiev**       | |
+| **history**      | |
+| **webui**        | |
+| **bot**          | |
+
+## CI-Status
+
+| Microservice  App |   Badge     |
+| ------------ | ---------------- |
+| **signin**       | |
+| **login**        | |
+| **rooms**        | |
+| **game**         | |
+| **chat**         | |
+| **achiev**       | |
+| **history**      | |
+| **webui**        | |
+| **bot**          | |
+
+## Deployment
+
+| Microservice  App |   URL     |
+| ------------ | ---------------- |
+| **signin**       | |
+| **login**        | |
+| **rooms**        | |
+| **game**         | |
+| **chat**         | |
+| **achiev**       | |
+| **history**      | |
+| **webui**        | |
+| **bot**          | |
