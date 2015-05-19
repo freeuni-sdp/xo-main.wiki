@@ -15,10 +15,10 @@
 | **bot**          | |
 
 ### API-ები
-|  API         | Microservice     | ApiAry  URI         |
-| ------------ | ---------------- | ------------------- |
-|    xo-signin | **signin**       |                     |
-|    ...       | ....             |                     |
+|  API         | Microservice     | ApiAry  URI                       |
+| ------------ | ---------------- | --------------------------------- |
+|    xo-signin | **signin**       | http://docs.xosignin.apiary.io/#  |
+|    ...       | ....             |                                   |
 
 
 ### API-ების ურიერთგამოძახება
