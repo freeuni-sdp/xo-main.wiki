@@ -15,6 +15,13 @@
 | **bot**          | |
 
 ### API-ები
+|  API         | Microservice     | ApiAry  URI         |
+| ------------ | ---------------- | ------------------- |
+|    xo-signin | **signin**       |                     |
+|    ...       | ....             |                     |
+
+
+### API-ების ურიერთგამოძახება
 | Microservice |   Public API     | Internal API        | Uses API            |
 | ------------ | ---------------- | ------------------- | ------------------- |
 | **signin**       | xo-signin        |                     | xo-users, email     |
@@ -30,4 +37,3 @@
 | ------------ | ---------------- | ------------------- |
 | **webui**       | Browser          | xo-signin, xo-login, xo-rooms, xo-game, xo-chat, xo-archiev-r, xo-history-r  |
 | **bot**          | Console          | xo-login, xo-rooms, xo-game (xo-chat, xo-archiev-r, xo-history-r)  |
-
