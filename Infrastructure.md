@@ -23,7 +23,7 @@
 | **chat**         | |
 | **achiev**       | |
 | **history**      | |
-| **webui**        | |
+| **webui**        |[![Build Status](https://travis-ci.org/freeuni-sdp/xo-webui.svg)](https://travis-ci.org/freeuni-sdp/xo-webui) |
 | **bot**          | |
 
 ## Deployment
