@@ -9,7 +9,7 @@
 | **chat**         | |
 | **achiev**       | |
 | **history**      | |
-| **webui**        | |
+| **webui**        |https://github.com/freeuni-sdp/xo-webui |
 | **bot**          | |
 
 ## CI-Status
