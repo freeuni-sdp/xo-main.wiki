@@ -37,5 +37,5 @@
 | **chat**         | |
 | **achiev**       | |
 | **history**      | |
-| **webui**        | |
+| **webui**        |http://xo-webui.herokuapp.com/ |
 | **bot**          | |
