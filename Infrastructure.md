@@ -18,7 +18,7 @@
 | ------------ | ---------------- |
 | **signin**       | |
 | **login**        | |
-| **rooms**        | |
+| **rooms**        |[![Build Status](https://travis-ci.org/freeuni-sdp/xo-rooms.svg?branch=master)](https://travis-ci.org/freeuni-sdp/xo-rooms) |
 | **game**         | |
 | **chat**         |[![Build Status](https://travis-ci.org/freeuni-sdp/xo-chat.svg?branch=master)](https://travis-ci.org/freeuni-sdp/xo-chat) |
 | **achiev**       | |
