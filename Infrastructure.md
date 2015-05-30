@@ -32,7 +32,7 @@
 | ------------ | ---------------- |
 | **signin**       | |
 | **login**        | |
-| **rooms**        | |
+| **rooms**        |http://xo-rooms.herokuapp.com/webapi/ping
 | **game**         | |
 | **chat**         |http://xo-chat.herokuapp.com/ |
 | **achiev**       | |
