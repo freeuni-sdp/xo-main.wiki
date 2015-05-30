@@ -4,7 +4,7 @@
 | ------------ | ---------------- |
 | **signin**       | |
 | **login**        | |
-| **rooms**        |https://github.com/freeuni-sdp/xo-rooms
+| **rooms**        |https://github.com/freeuni-sdp/xo-rooms |
 | **game**         | |
 | **chat**         |https://github.com/freeuni-sdp/xo-chat |
 | **achiev**       | |
