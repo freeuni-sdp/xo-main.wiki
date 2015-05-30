@@ -6,7 +6,7 @@
 | **login**        | |
 | **rooms**        | |
 | **game**         | |
-| **chat**         | |
+| **chat**         |https://github.com/freeuni-sdp/xo-chat |
 | **achiev**       | |
 | **history**      | |
 | **webui**        |https://github.com/freeuni-sdp/xo-webui |
@@ -20,7 +20,7 @@
 | **login**        | |
 | **rooms**        | |
 | **game**         | |
-| **chat**         | |
+| **chat**         |[![Build Status](https://travis-ci.org/freeuni-sdp/xo-chat.svg?branch=master)](https://travis-ci.org/freeuni-sdp/xo-chat) |
 | **achiev**       | |
 | **history**      | |
 | **webui**        |[![Build Status](https://travis-ci.org/freeuni-sdp/xo-webui.svg)](https://travis-ci.org/freeuni-sdp/xo-webui) |
@@ -34,7 +34,7 @@
 | **login**        | |
 | **rooms**        | |
 | **game**         | |
-| **chat**         | |
+| **chat**         |http://xo-chat.herokuapp.com/ |
 | **achiev**       | |
 | **history**      | |
 | **webui**        |http://xo-webui.herokuapp.com/ |
