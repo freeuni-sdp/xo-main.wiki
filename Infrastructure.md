@@ -21,7 +21,7 @@
 | **rooms**        |[![Build Status](https://travis-ci.org/freeuni-sdp/xo-rooms.svg?branch=master)](https://travis-ci.org/freeuni-sdp/xo-rooms) |
 | **game**         | |
 | **chat**         |[![Build Status](https://travis-ci.org/freeuni-sdp/xo-chat.svg?branch=master)](https://travis-ci.org/freeuni-sdp/xo-chat) |
-| **achiev**       | |
+| **achiev**       |[![Build status](https://travis-ci.org/freeuni-sdp/xo-achiev.svg)](https://travis-ci.org/freeuni-sdp/xo-achiev)|
 | **history**      | |
 | **webui**        |[![Build Status](https://travis-ci.org/freeuni-sdp/xo-webui.svg)](https://travis-ci.org/freeuni-sdp/xo-webui) |
 | **bot**          | |
