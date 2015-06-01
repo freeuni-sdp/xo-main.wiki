@@ -10,7 +10,7 @@
 | **achiev**       |https://github.com/freeuni-sdp/xo-achiev |
 | **history**      |https://github.com/freeuni-sdp/xo-hisrory |
 | **webui**        |https://github.com/freeuni-sdp/xo-webui |
-| **bot**          | |
+| **bot**          |https://github.com/freeuni-sdp/xo-bot |
 
 ## CI-Status
 
