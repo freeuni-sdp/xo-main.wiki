@@ -22,7 +22,7 @@
 | **game**         | |
 | **chat**         |[![Build Status](https://travis-ci.org/freeuni-sdp/xo-chat.svg?branch=master)](https://travis-ci.org/freeuni-sdp/xo-chat) |
 | **achiev**       |[![Build status](https://travis-ci.org/freeuni-sdp/xo-achiev.svg)](https://travis-ci.org/freeuni-sdp/xo-achiev)|
-| **history**      | |
+| **history**      | [![Build Status](https://travis-ci.org/freeuni-sdp/xo-hisrory.svg?branch=master)](https://travis-ci.org/freeuni-sdp/xo-hisrory)|
 | **webui**        |[![Build Status](https://travis-ci.org/freeuni-sdp/xo-webui.svg)](https://travis-ci.org/freeuni-sdp/xo-webui) |
 | **bot**          | |
 
