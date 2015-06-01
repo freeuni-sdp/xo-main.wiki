@@ -8,7 +8,7 @@
 | **game**         | |
 | **chat**         |https://github.com/freeuni-sdp/xo-chat |
 | **achiev**       |https://github.com/freeuni-sdp/xo-achiev |
-| **history**      | |
+| **history**      |https://github.com/freeuni-sdp/xo-hisrory |
 | **webui**        |https://github.com/freeuni-sdp/xo-webui |
 | **bot**          | |
 
