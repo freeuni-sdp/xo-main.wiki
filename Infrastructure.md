@@ -17,7 +17,7 @@
 | Microservice  App |   Badge     |
 | ------------ | ---------------- |
 | **signin**       | |
-| **login**        | |
+| **login**        |[![Build Status](https://travis-ci.org/freeuni-sdp/xo-login.svg?branch=master)](https://travis-ci.org/freeuni-sdp/xo-login) |
 | **rooms**        |[![Build Status](https://travis-ci.org/freeuni-sdp/xo-rooms.svg?branch=master)](https://travis-ci.org/freeuni-sdp/xo-rooms) |
 | **game**         | |
 | **chat**         |[![Build Status](https://travis-ci.org/freeuni-sdp/xo-chat.svg?branch=master)](https://travis-ci.org/freeuni-sdp/xo-chat) |
