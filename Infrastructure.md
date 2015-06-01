@@ -5,7 +5,7 @@
 | **signin**       | |
 | **login**        |https://github.com/freeuni-sdp/xo-login |
 | **rooms**        |https://github.com/freeuni-sdp/xo-rooms |
-| **game**         | |
+| **game**         |https://github.com/freeuni-sdp/xo-game |
 | **chat**         |https://github.com/freeuni-sdp/xo-chat |
 | **achiev**       |https://github.com/freeuni-sdp/xo-achiev |
 | **history**      |https://github.com/freeuni-sdp/xo-hisrory |
@@ -19,7 +19,7 @@
 | **signin**       | |
 | **login**        |[![Build Status](https://travis-ci.org/freeuni-sdp/xo-login.svg?branch=master)](https://travis-ci.org/freeuni-sdp/xo-login) |
 | **rooms**        |[![Build Status](https://travis-ci.org/freeuni-sdp/xo-rooms.svg?branch=master)](https://travis-ci.org/freeuni-sdp/xo-rooms) |
-| **game**         | |
+| **game**         |[![Build Status](https://travis-ci.org/freeuni-sdp/xo-game.svg?branch=master)](https://travis-ci.org/freeuni-sdp/xo-game) |
 | **chat**         |[![Build Status](https://travis-ci.org/freeuni-sdp/xo-chat.svg?branch=master)](https://travis-ci.org/freeuni-sdp/xo-chat) |
 | **achiev**       |[![Build status](https://travis-ci.org/freeuni-sdp/xo-achiev.svg)](https://travis-ci.org/freeuni-sdp/xo-achiev)|
 | **history**      | [![Build Status](https://travis-ci.org/freeuni-sdp/xo-hisrory.svg?branch=master)](https://travis-ci.org/freeuni-sdp/xo-hisrory)|
