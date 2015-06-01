@@ -36,6 +36,6 @@
 | **game**         | |
 | **chat**         |http://xo-chat.herokuapp.com/ |
 | **achiev**       |http://xo-achiev.herokuapp.com |
-| **history**      | |
+| **history**      |http://xo-history.herokuapp.com |
 | **webui**        |http://xo-webui.herokuapp.com/ |
 | **bot**          | |
