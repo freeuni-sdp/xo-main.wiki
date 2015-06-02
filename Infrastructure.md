@@ -31,7 +31,7 @@
 | Microservice  App |   URL     |
 | ------------ | ---------------- |
 | **signin**       | |
-| **login**        | |
+| **login**        |http://xo-login.herokuapp.com |
 | **rooms**        |http://xo-rooms.herokuapp.com/ |
 | **game**         | |
 | **chat**         |http://xo-chat.herokuapp.com/ |
