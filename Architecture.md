@@ -18,7 +18,7 @@
 |  API         | Microservice     | ApiAry  URI                       |
 | ------------ | ---------------- | --------------------------------- |
 |    xo-signin | **signin**       | http://docs.xosignin.apiary.io/#  |
-|    ...       | ....             |                                   |
+|    xo-achiev | **achievement**  | http://docs.xoachiev.apiary.io/#  |
 
 
 ### API-ების ურიერთგამოძახება
