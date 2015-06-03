@@ -19,6 +19,7 @@
 | ------------ | ---------------- | --------------------------------- |
 |    xo-signin | **signin**       | http://docs.xosignin.apiary.io/#  |
 |    xo-achiev | **achievement**  | http://docs.xoachiev.apiary.io/#  |
+|    xo-game   | **game**         | http://docs.xogame.apiary.io/#    |
 
 
 ### API-ების ურიერთგამოძახება
