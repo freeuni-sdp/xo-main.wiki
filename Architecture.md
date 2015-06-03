@@ -22,6 +22,7 @@
 |    xo-game   | **game**         | http://docs.xogame.apiary.io/#    |
 |    xo-chat   | **xo-chat**      | http://docs.xochat1.apiary.io/#  |
 |    xo-login  | **xo-login**     | http://docs.xologinapi.apiary.io/#|
+|    xo-rooms  | **xo-rooms**     | http://docs.xorooms.apiary.io/#   |
 
 
 ### API-ების ურიერთგამოძახება
