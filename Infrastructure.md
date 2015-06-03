@@ -24,7 +24,7 @@
 | **achiev**       |[![Build status](https://travis-ci.org/freeuni-sdp/xo-achiev.svg)](https://travis-ci.org/freeuni-sdp/xo-achiev)|
 | **history**      | [![Build Status](https://travis-ci.org/freeuni-sdp/xo-hisrory.svg?branch=master)](https://travis-ci.org/freeuni-sdp/xo-hisrory)|
 | **webui**        |[![Build Status](https://travis-ci.org/freeuni-sdp/xo-webui.svg)](https://travis-ci.org/freeuni-sdp/xo-webui) |
-| **bot**          | |
+| **bot**          | [![Build Status](https://travis-ci.org/freeuni-sdp/xo-bot.svg)](https://travis-ci.org/freeuni-sdp/xo-bot)|
 
 ## Deployment
 
